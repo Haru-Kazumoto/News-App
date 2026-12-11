@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
-import 'latihan71_http/post_list_screen.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'home_page.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(
+    ProviderScope(
+      retry: (retryCount, error) => null,
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -13,7 +19,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'News App',
       theme: ThemeData(colorSchemeSeed: Colors.indigo),
-      home: const PostListScreen(),
+      home: const HomePage(),
     );
   }
 }

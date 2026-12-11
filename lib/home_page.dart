@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'latihan71_http/post_list_screen.dart';
 import 'latihan72_dio/post_list_dio_screen.dart';
+import 'latihan73_upload/profile_screen.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -10,6 +11,7 @@ class HomePage extends StatelessWidget {
     final List<(String, String, Widget)> menu = [
       ('Latihan 7.1 http', 'Daftar dan detail post', const PostListScreen()),
       ('Latihan 7.2 Dio', 'CRUD post dengan Riverpod', const PostListDioScreen()),
+      ('Latihan 7.3 Upload', 'Foto profil multipart', const ProfileScreen()),
     ];
 
     return Scaffold(

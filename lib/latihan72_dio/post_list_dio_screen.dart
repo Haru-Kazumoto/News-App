@@ -6,11 +6,37 @@ import 'post_detail_dio_screen.dart';
 import 'post_form_screen.dart';
 import 'post_providers.dart';
 
-class PostListDioScreen extends ConsumerWidget {
+class PostListDioScreen extends ConsumerStatefulWidget {
   const PostListDioScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<PostListDioScreen> createState() => _PostListDioScreenState();
+}
+
+class _PostListDioScreenState extends ConsumerState<PostListDioScreen> {
+  final _scrollController = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController.addListener(_onScroll);
+  }
+
+  void _onScroll() {
+    final posisi = _scrollController.position;
+    if (posisi.pixels >= posisi.maxScrollExtent - 200) {
+      ref.read(postListProvider.notifier).loadMore();
+    }
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final postsAsync = ref.watch(postListProvider);
 
     return Scaffold(
@@ -29,6 +55,7 @@ class PostListDioScreen extends ConsumerWidget {
         data: (posts) => RefreshIndicator(
           onRefresh: () => ref.refresh(postListProvider.future),
           child: ListView.builder(
+            controller: _scrollController,
             itemCount: posts.length,
             itemBuilder: (context, index) {
               final post = posts[index];

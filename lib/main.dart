@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'latihan71_http/post_list_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -12,7 +13,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'News App',
       theme: ThemeData(colorSchemeSeed: Colors.indigo),
-      home: const Scaffold(body: Center(child: Text('News App'))),
+      home: const PostListScreen(),
     );
   }
 }
